@@ -1,0 +1,33 @@
+.character-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.count {
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+}
+
+.count.near-limit {
+  color: #ffa500;
+}
+
+.count.over-limit {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.warning {
+  color: #ffa500;
+  font-size: 0.85rem;
+}
+
+.error {
+  color: #ff4444;
+  font-size: 0.85rem;
+  font-weight: 500;
+}

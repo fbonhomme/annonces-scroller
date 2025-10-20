@@ -1,0 +1,232 @@
+/**
+ * SpeedControl Component Styles
+ * Feature: 002-scroll-speed-control
+ *
+ * Fixed positioning overlay with placement variants, semi-transparent background,
+ * and interaction feedback. Designed to occupy <10% of screen (SC-009).
+ *
+ * Maps to FR-014 (fixed positioning), SC-009 (<10% obstruction)
+ */
+
+/* Base container styles (T029) */
+.speed-control {
+  position: fixed;
+  z-index: 1000;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.8); /* T062: Increased opacity for better contrast (4.5:1 ratio) */
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+  max-width: 200px;
+  transition: opacity 0.3s ease, background 0.3s ease, transform 0.2s ease; /* T061: Enhanced transitions */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover effect on container (T059) */
+.speed-control:hover {
+  background: rgba(0, 0, 0, 0.85);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Placement variants (T030) */
+.speed-control--top-left {
+  top: 16px;
+  left: 16px;
+}
+
+.speed-control--top-right {
+  top: 16px;
+  right: 16px;
+}
+
+.speed-control--bottom-left {
+  bottom: 16px;
+  left: 16px;
+}
+
+.speed-control--bottom-right {
+  bottom: 16px;
+  right: 16px;
+}
+
+/* Label styles */
+.speed-control__label {
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: 500;
+  margin: 0;
+  text-align: center;
+}
+
+/* Slider styles */
+.speed-control__slider {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Slider track */
+.speed-control__slider::-webkit-slider-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.speed-control__slider::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+/* Slider thumb */
+.speed-control__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s ease;
+}
+
+.speed-control__slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s ease;
+}
+
+/* Hover effects */
+.speed-control__slider:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.speed-control__slider:hover::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
+/* Focus styles for keyboard navigation (accessibility) - T060 */
+.speed-control__slider:focus {
+  outline: none; /* Remove default outline */
+}
+
+.speed-control__slider:focus-visible {
+  outline: 3px solid #4CAF50; /* Green outline for keyboard focus */
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.speed-control__slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3); /* Glow effect */
+}
+
+.speed-control__slider:focus-visible::-moz-range-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3); /* Glow effect */
+}
+
+/* Disabled state */
+.speed-control__slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Speed value display (T028) */
+.speed-control__value {
+  text-align: center;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  min-height: 24px;
+  transition: transform 0.2s ease, color 0.2s ease; /* T061: Value transitions */
+}
+
+/* Value animation on change */
+.speed-control[data-interacting="true"] .speed-control__value {
+  transform: scale(1.1);
+  color: #4CAF50; /* Green highlight during interaction */
+}
+
+/* Interaction highlight (T032) */
+.speed-control[data-interacting="true"] {
+  opacity: 1 !important;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.speed-control[data-interacting="true"] .speed-control__slider::-webkit-slider-thumb {
+  transform: scale(1.3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.speed-control[data-interacting="true"] .speed-control__slider::-moz-range-thumb {
+  transform: scale(1.3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .speed-control {
+    min-width: 120px;
+    padding: 10px 12px;
+  }
+
+  .speed-control__label {
+    font-size: 11px;
+  }
+
+  .speed-control__value {
+    font-size: 16px;
+  }
+}
+
+/* Ensure visibility on small screens */
+@media (max-height: 400px) {
+  .speed-control {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .speed-control__label {
+    font-size: 10px;
+  }
+
+  .speed-control__value {
+    font-size: 14px;
+  }
+}
+
+/* Accessibility: Reduced motion support (T122) */
+@media (prefers-reduced-motion: reduce) {
+  .speed-control {
+    transition: none;
+  }
+
+  .speed-control__slider::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .speed-control__slider::-moz-range-thumb {
+    transition: none;
+  }
+
+  .speed-control__value {
+    transition: none;
+  }
+}
