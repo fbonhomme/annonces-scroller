@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback } from 'react'
+import { App as CapacitorApp } from '@capacitor/app'
 import { FullscreenService } from '../services/FullscreenService'
 
 export interface FullscreenState {
   isFullscreen: boolean
-  isSupported: boolean
   error: Error | null
   enterFullscreen: () => Promise<void>
   exitFullscreen: () => Promise<void>
@@ -12,17 +12,8 @@ export interface FullscreenState {
 const fullscreenService = new FullscreenService()
 
 export function useFullscreen(): FullscreenState {
-  const [isFullscreen, setIsFullscreen] = useState(
-    fullscreenService.isFullscreen()
-  )
+  const [isFullscreen, setIsFullscreen] = useState(false)
   const [error, setError] = useState<Error | null>(null)
-
-  const isSupported = fullscreenService.isSupported()
-
-  useEffect(() => {
-    const cleanup = fullscreenService.onFullscreenChange(setIsFullscreen)
-    return cleanup
-  }, [])
 
   const enterFullscreen = useCallback(async () => {
     try {
@@ -44,9 +35,22 @@ export function useFullscreen(): FullscreenState {
     }
   }, [])
 
+  // Android back button: leave the scroll display, or exit the app from the input view
+  useEffect(() => {
+    const listener = CapacitorApp.addListener('backButton', () => {
+      if (isFullscreen) {
+        exitFullscreen()
+      } else {
+        CapacitorApp.exitApp()
+      }
+    })
+    return () => {
+      listener.then((handle) => handle.remove())
+    }
+  }, [isFullscreen, exitFullscreen])
+
   return {
     isFullscreen,
-    isSupported,
     error,
     enterFullscreen,
     exitFullscreen,

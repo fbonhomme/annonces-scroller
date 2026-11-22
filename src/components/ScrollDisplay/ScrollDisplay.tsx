@@ -1,6 +1,5 @@
-import { useContext, useEffect, useState, useRef } from 'react'
+import { useContext, useState, useRef } from 'react'
 import { AppContext } from '../../App'
-import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { useScrollAnimationJS } from '../../hooks/useScrollAnimationJS'
 import { useTextMeasurement } from '../../hooks/useTextMeasurement'
 import styles from './ScrollDisplay.module.css'
@@ -37,9 +36,6 @@ export function ScrollDisplay({ speed }: ScrollDisplayProps) {
     containerRef,
   })
 
-  const { startAnimation, stopAnimation, currentFPS } =
-    useScrollAnimation(activeText.value, activeSettings, speed)
-
   // Use JavaScript-based animation for better Android WebView compatibility
   useScrollAnimationJS({
     elementRef: textRef,
@@ -49,35 +45,6 @@ export function ScrollDisplay({ speed }: ScrollDisplayProps) {
     containerWidth: measurement?.containerWidth || 0,
     textWidth: measurement?.textWidth || 0,
   })
-
-  // Only animate if scrolling is required (T055)
-  useEffect(() => {
-    if (requiresScrolling) {
-      startAnimation()
-    } else {
-      stopAnimation()
-    }
-    return () => stopAnimation()
-  }, [requiresScrolling, startAnimation, stopAnimation])
-
-  // Log FPS warnings
-  useEffect(() => {
-    if (currentFPS > 0 && currentFPS < 55) {
-      console.warn(`Low FPS: ${currentFPS}`)
-    }
-  }, [currentFPS])
-
-  // Handle Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        exitFullscreen()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [exitFullscreen])
 
   // Show/hide controls on click
   const handleClick = () => {
@@ -121,13 +88,12 @@ export function ScrollDisplay({ speed }: ScrollDisplayProps) {
 
       {showControls && (
         <button className={styles.exitButton} onClick={exitFullscreen}>
-          Exit Full Screen (Esc)
+          Exit Full Screen
         </button>
       )}
 
       {process.env.NODE_ENV === 'development' && (
         <div className={styles.fpsCounter}>
-          {currentFPS > 0 && <div>FPS: {currentFPS}</div>}
           {measurement && (
             <div style={{ fontSize: '12px', marginTop: '4px' }}>
               <div>Text: {Math.round(measurement.textWidth)}px</div>
