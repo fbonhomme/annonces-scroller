@@ -11,7 +11,7 @@
     "test:coverage": "vitest --coverage",
     "type-check": "tsc --noEmit",
     "android:sync": "npm run build && npx cap sync android",
-    "android": "npm run android:sync && cd android && gradlew.bat installDebug && adb shell am start -n com.annonces.scroller/.MainActivity"
+    "android": "npm run android:sync && cd android && .\\gradlew.bat installDebug && adb shell am start -n com.annonces.scroller/.MainActivity"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
