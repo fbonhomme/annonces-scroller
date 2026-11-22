@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the app accent (#646cff) and background (#242424) in src/ CSS -->
+    <color name="brand">#646CFF</color>
+    <color name="splash_background">#242424</color>
+</resources>
