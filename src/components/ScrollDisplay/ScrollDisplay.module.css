@@ -14,37 +14,8 @@
 .scrollingText {
   white-space: nowrap;
   font-weight: 700;
-  animation-name: scrollRTL;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
   will-change: transform;
-  transform: translate3d(0, 0, 0); /* Hardware acceleration */
-}
-
-.scrollingText.rtl {
-  animation-name: scrollRTL;
-}
-
-.scrollingText.ltr {
-  animation-name: scrollLTR;
-}
-
-@keyframes scrollRTL {
-  from {
-    transform: translateX(100vw);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes scrollLTR {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100vw);
-  }
+  /* Position will be controlled by JavaScript animation */
 }
 
 .exitButton {

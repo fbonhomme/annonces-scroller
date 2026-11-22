@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState, useRef } from 'react'
 import { AppContext } from '../../App'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
+import { useScrollAnimationJS } from '../../hooks/useScrollAnimationJS'
 import { useTextMeasurement } from '../../hooks/useTextMeasurement'
 import styles from './ScrollDisplay.module.css'
 
@@ -36,8 +37,18 @@ export function ScrollDisplay({ speed }: ScrollDisplayProps) {
     containerRef,
   })
 
-  const { duration, startAnimation, stopAnimation, currentFPS } =
+  const { startAnimation, stopAnimation, currentFPS } =
     useScrollAnimation(activeText.value, activeSettings, speed)
+
+  // Use JavaScript-based animation for better Android WebView compatibility
+  useScrollAnimationJS({
+    elementRef: textRef,
+    requiresScrolling,
+    speed: speed || 100,
+    direction: activeSettings.scrollDirection,
+    containerWidth: measurement?.containerWidth || 0,
+    textWidth: measurement?.textWidth || 0,
+  })
 
   // Only animate if scrolling is required (T055)
   useEffect(() => {
@@ -83,9 +94,6 @@ export function ScrollDisplay({ speed }: ScrollDisplayProps) {
     setControlsTimeout(timeout)
   }
 
-  const animationDirection =
-    activeSettings.scrollDirection === 'rtl' ? 'normal' : 'reverse'
-
   return (
     <div
       ref={containerRef}
@@ -102,14 +110,10 @@ export function ScrollDisplay({ speed }: ScrollDisplayProps) {
     >
       <div
         ref={textRef}
-        className={`${styles.scrollingText} ${requiresScrolling ? styles[activeSettings.scrollDirection] : ''}`}
+        className={styles.scrollingText}
         style={{
           fontSize: `${activeSettings.fontSize}vw`,
-          animationName: requiresScrolling ? undefined : 'none', // Disable animation for static text
-          animationDuration: requiresScrolling ? `${duration}ms` : undefined,
-          animationDirection: requiresScrolling ? animationDirection : undefined,
           whiteSpace: 'nowrap', // Single-line enforcement (T056)
-          animationPlayState: requiresScrolling ? 'running' : 'paused', // Conditional animation (T055)
         }}
       >
         {activeText.value}
