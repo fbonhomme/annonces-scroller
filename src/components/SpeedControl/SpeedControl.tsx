@@ -10,7 +10,7 @@
  */
 
 import React, { useState } from 'react'
-import type { SpeedControlProps } from '../../../specs/002-scroll-speed-control/contracts/SpeedControlProps'
+import type { SpeedControlProps } from '../../contracts/SpeedControlProps'
 import './SpeedControl.css'
 
 /**

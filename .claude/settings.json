@@ -1,0 +1,10 @@
+{
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": false,
+    "frontend-design@claude-plugins-official": false,
+    "frontend-design@claude-code-plugins": false,
+    "agent-sdk-dev@claude-code-plugins": false,
+    "code-review@claude-code-plugins": false
+  }
+}

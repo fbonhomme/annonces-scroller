@@ -4,4 +4,4 @@
  */
 
 export { SpeedControl } from './SpeedControl';
-export type { SpeedControlProps } from '../../../specs/002-scroll-speed-control/contracts/SpeedControlProps';
+export type { SpeedControlProps } from '../../contracts/SpeedControlProps';

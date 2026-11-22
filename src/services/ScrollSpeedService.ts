@@ -9,7 +9,7 @@
  */
 
 import { Preferences } from '@capacitor/preferences'
-import type { IScrollSpeedService } from '../../specs/002-scroll-speed-control/contracts/IScrollSpeedService'
+import type { IScrollSpeedService } from '../contracts/IScrollSpeedService'
 
 const STORAGE_KEY = 'scrollSpeed'
 const DEFAULT_MULTIPLIER = 0.5

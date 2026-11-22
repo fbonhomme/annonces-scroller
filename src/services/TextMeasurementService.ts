@@ -12,7 +12,7 @@
 import type {
   ITextMeasurementService,
   TextDimensions,
-} from '../../specs/002-scroll-speed-control/contracts/ITextMeasurementService'
+} from '../contracts/ITextMeasurementService'
 
 /**
  * TextMeasurementService Implementation
